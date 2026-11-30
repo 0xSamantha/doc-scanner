@@ -1,0 +1,47 @@
+---
+description: No marketing filler in product copy — drop privacy-reassurance boilerplate, brag taglines, and sloganised footers
+alwaysApply: true
+---
+
+# Write labels, not brochure copy
+
+Product copy should name the thing and stop. Reassurance lines, brag taglines and
+slogan footers read as filler and make an app look like a landing-page template.
+
+## Banned
+
+- **Privacy reassurance boilerplate.** "Nothing leaves this browser." · "No
+  upload, no account, no server." · "Runs entirely in your browser." · "100%
+  private." · "Your photos never leave your device." · "Files are processed
+  locally." Say a constraint once, only where it changes a decision.
+- **Sloganised footers.** "OpenCV in WebAssembly · nothing uploaded" · "Made with
+  care in …" · "Built with ❤️" · "Powered by <library>" · a lone version chip.
+- **Brag taglines.** "Blazingly fast." · "Seamlessly." · "Effortlessly." ·
+  "Supercharge your workflow." · "Unlock / elevate / reimagine …" · "The future
+  of <noun>." · "Beautifully simple."
+- **Triads and stacked clauses** that exist for rhythm: "Photograph it. Straighten
+  it. Ship it." · "No X, no Y, no Z."
+- **Restating the obvious.** Explaining that a browser tool runs in the browser,
+  that a local tool is local, that a free thing costs nothing.
+- Exclamation marks, "Introducing", "Meet <name>", "the AI-powered …".
+
+## Do instead
+
+- Headline = what it does: *Turn a photo of a page into a flat scan.*
+- Body = the one fact a user needs before acting, in a single sentence.
+- Constraints live next to the control they constrain: a camera button says
+  "needs camera permission", not the footer.
+- One claim, one place. If privacy is genuinely the point of the product, say it
+  once, plainly, in the place a user is deciding.
+
+## Test before shipping a sentence
+
+1. Does it tell the user something they don't already see?
+2. Could it appear on any other product's site? If yes, cut it.
+3. Would a person writing a spec write this line? If not, cut it.
+
+```html
+<!-- ❌ --> <p class="fine">Nothing leaves this browser. No upload, no account, no server.</p>
+<!-- ❌ --> <footer><span>OpenCV in WebAssembly · nothing uploaded</span><span>v1.0</span></footer>
+<!-- ✅ --> nothing, or the one fact the user needs where they need it
+```

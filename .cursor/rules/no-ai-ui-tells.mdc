@@ -1,0 +1,56 @@
+---
+description: Ban AI-tell UI chrome — status dots in the top right, glowing indicator lights, state pills, sparkle icons, decorative glass/gradients
+alwaysApply: true
+---
+
+# Don't ship UI that only AI ships
+
+Some chrome shows up in generated interfaces almost exclusively. It carries no
+information, it looks machine-made, and it makes the product feel like a demo.
+Don't add it. Remove it when you touch a page that already has it.
+
+## Banned
+
+- **Indicator lights.** Colored dots, usually pinned to the top right of the page
+  or header, that glow green for *ready* / *live* / *online* and amber while
+  loading — typically sitting in a pill with a `box-shadow` halo. This is the
+  biggest tell. If the state matters, say it in words, next to the thing it
+  affects.
+- **State pills and badges in the header.** "● 3 sources online", "All systems
+  live", "AI ready", "Powered by GPT", version chips that exist to look busy.
+- **Sparkle / wand / star / bot glyphs** on buttons and headings. Emoji in a
+  heading or a button label.
+- **Gradient text**, purple-to-pink gradients, glow shadows, decorative
+  `backdrop-filter: blur()` panels.
+- **Pulsing, breathing or bouncing animation** on anything that isn't showing
+  real progress.
+- **Fake terminal windows, fake logs, fake code blocks** used as ornament.
+- The generic **centered hero + three feature cards + "Get started"** page when
+  the thing is actually a tool.
+
+## Do instead
+
+- Say the thing in plain words, or say nothing: `OpenCV ready · 4.13.0`.
+- Let the product's own material carry the look. Here that means paper, hairline
+  rules, one accent colour, mono type for numbers — no halos, no badges.
+- Give real controls and real content the space; chrome should not compete.
+
+## Concrete example from this repo
+
+```css
+/* ❌ the tell: a glowing bulb in the top right */
+.status .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, .14);
+}
+
+/* ✅ quiet text, no bulb, no pill */
+.status { color: var(--muted); font-size: 12.5px; }
+.status[data-state="error"] { color: var(--danger); }
+```
+
+```html
+<!-- ❌ --> <div class="status"><span class="dot"></span>Ready</div>
+<!-- ✅ --> <p class="status">OpenCV ready · 4.13.0</p>
+```
